@@ -2,6 +2,8 @@
 
 import re
 
+from .lexicon import ARABIC_EXCEPTIONS, ARABIZI_EXCEPTIONS
+
 # Longest patterns first so digraphs win over single letters.
 _ARABIZI_TO_AR = [
     ("ch", "ش"), ("sh", "ش"), ("kh", "خ"), ("gh", "غ"), ("ou", "و"),
@@ -28,6 +30,8 @@ _MAP = dict(_ARABIZI_TO_AR)
 
 
 def _word_to_arabic(word: str) -> str:
+    if word in ARABIZI_EXCEPTIONS:
+        return ARABIZI_EXCEPTIONS[word]
     out = _PATTERN.sub(lambda m: _MAP[m.group(0)], word)
     # A word starting with a vowel needs an alef carrier: "ila" -> "ايلا" rather than "يلا".
     if word[:1] in "iuo" and out:
@@ -45,4 +49,12 @@ def arabizi_to_arabic(text: str) -> str:
 
 def arabic_to_arabizi(text: str) -> str:
     """Convert Arabic-script Darija into Arabizi ("علاش" -> "3lach")."""
-    return "".join(_AR_TO_ARABIZI.get(ch, ch) for ch in text)
+    for arabic in sorted(ARABIC_EXCEPTIONS, key=len, reverse=True):
+        if " " in arabic:  # multi-word expressions like "إن شاء الله"
+            text = text.replace(arabic, ARABIC_EXCEPTIONS[arabic])
+
+    def word(m: re.Match) -> str:
+        w = m.group(0)
+        return ARABIC_EXCEPTIONS.get(w) or "".join(_AR_TO_ARABIZI.get(ch, ch) for ch in w)
+
+    return re.sub(r"[؀-ۿ]+", word, text)

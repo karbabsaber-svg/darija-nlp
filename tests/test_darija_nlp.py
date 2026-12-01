@@ -28,3 +28,12 @@ def test_detect_language():
     assert detect_language("je ne suis pas là") == "french"
     assert detect_language("ماذا تريد هل انت هنا") in {"msa", "darija"}
     assert detect_language("") == "unknown"
+
+
+def test_exception_dictionary():
+    assert arabizi_to_arabic("chokran") == "شكرا"
+    assert arabizi_to_arabic("safi wakha") == "صافي واخا"
+    assert arabizi_to_arabic("inchallah") == "إن شاء الله"
+    assert arabic_to_arabizi("شكرا") == "chokran"
+    assert arabic_to_arabizi("إن شاء الله") == "inchallah"
+    assert arabic_to_arabizi("شكرا بزاف") == "chokran bzaf"

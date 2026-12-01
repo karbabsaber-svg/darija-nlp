@@ -33,7 +33,7 @@ Version 0.1: rule-based. Arabizi short vowels are ambiguous, so transliteration 
 
 ## Roadmap
 
-- [ ] Exception dictionary for common words (e.g. `chokran` → `شكرا`)
+- [x] Exception dictionary for common words (`chokran` → `شكرا`), see `lexicon.py`
 - [ ] Darija stopword list
 - [ ] Open evaluation dataset of Arabizi/Arabic pairs
 - [ ] Hugging Face tokenizer integration
@@ -41,7 +41,7 @@ Version 0.1: rule-based. Arabizi short vowels are ambiguous, so transliteration 
 
 ## Contributing
 
-Contributions are welcome, especially from Darija speakers. Check the issues labelled `good first issue`. Adding words to the dictionaries in `detect.py` is a great first PR.
+Contributions are welcome, especially from Darija speakers. Check the issues labelled `good first issue`. Adding words to `lexicon.py` or to the dictionaries in `detect.py` is a great first PR.
 
 ## License
 
