@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "darija-nlp"
+version = "0.1.0"
+description = "Open-source NLP tools for Moroccan Darija: Arabizi transliteration, normalization, tokenization, language detection."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["darija", "moroccan", "arabic", "arabizi", "nlp", "transliteration"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Arabic",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/darija_nlp"]
