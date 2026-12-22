@@ -11,8 +11,12 @@ Open-source NLP tools for **Moroccan Darija**, a language spoken by more than 30
 
 ## Install
 
+Install from a local clone (Python 3.9 or later):
+
 ```bash
-pip install darija-nlp
+git clone https://github.com/karbabsaber-svg/darija-nlp.git
+cd darija-nlp
+python -m pip install .
 ```
 
 ## Usage
@@ -46,3 +50,35 @@ Contributions are welcome, especially from Darija speakers. Check the issues lab
 ## License
 
 MIT
+
+## بالدارجة
+
+إلا كنتي كتخدم على نصوص بالدارجة المغربية، هاد المكتبة كتعاونك تبدّل الكتابة من العربيزي للحروف العربية والعكس، تنقّي النص وتفرّق الكلمات على علامات الترقيم.
+
+خاصّك Python 3.9 ولا شي نسخة أحدث. باش تثبّتها من الكود، كتب هاد الأوامر فالتيرمينال:
+
+```bash
+git clone https://github.com/karbabsaber-svg/darija-nlp.git
+cd darija-nlp
+python -m pip install .
+```
+
+جرّب هاد الثلاثة ديال الأمثلة فـ Python:
+
+```python
+from darija_nlp import arabizi_to_arabic, normalize, tokenize
+
+print(arabizi_to_arabic("safi wakha"))
+print(normalize("أنا   مزيـــان"))
+print(tokenize("wach 3ndk?"))
+```
+
+ها شنو غادي يخرج ليك:
+
+```text
+صافي واخا
+انا مزيان
+['wach', '3ndk', '?']
+```
+
+فالمثال اللخر، الرقم `3` كيبقى مع الكلمة `3ndk`، وعلامة الاستفهام كتجي بوحدها.
