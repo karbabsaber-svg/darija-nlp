@@ -1,4 +1,5 @@
 # darija-nlp
+![Tests](https://github.com/karbabsaber-svg/darija-nlp/actions/workflows/tests.yml/badge.svg)
 
 Open-source NLP tools for **Moroccan Darija**, a language spoken by more than 30 million people that has almost no tooling.
 
